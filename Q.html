@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Little Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+*{
+  box-sizing:border-box;
+  font-family:'Patrick Hand', cursive;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top, #2a003a, #050008);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(0.95);
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:30px;
+  width:85%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,105,180,0.2);
+}
+
+.heart{
+  width:80px;
+  height:80px;
+  background:#ff5fa2;
+  margin:30px auto;
+  transform:rotate(-45deg);
+  position:relative;
+  cursor:pointer;
+}
+
+.heart:before,.heart:after{
+  content:"";
+  width:80px;
+  height:80px;
+  background:#ff5fa2;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart:before{top:-40px;left:0;}
+.heart:after{left:40px;top:0;}
+
+.heart-hold{
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1) rotate(-45deg);}
+  50%{transform:scale(1.1) rotate(-45deg);}
+  100%{transform:scale(1) rotate(-45deg);}
+}
+
+.ticket{
+  background:#0d1b3f;
+  border:4px solid #f5c97a;
+  border-radius:20px;
+  padding:25px;
+  color:#f5c97a;
+}
+
+.ticket h2{
+  margin:10px 0;
+  letter-spacing:2px;
+}
+
+.btn{
+  margin-top:25px;
+  font-size:18px;
+  opacity:.8;
+  cursor:pointer;
+}
+
+.image-card img{
+  width:100%;
+  border-radius:15px;
+}
+
+.message{
+  background:#fff8ea;
+  color:#333;
+  border-radius:15px;
+  padding:20px;
+  text-align:left;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+  <div class="card" onclick="next(2)">
+    <h2 style="color:#ff9ad5;">A little surprise for you</h2>
+    <p>Before this year begins</p>
+    <div class="heart" style="width:80px; height:80px; background:#ff5fa2; margin:30px auto; transform:rotate(-45deg); position:relative;">
+      <div style="content:''; width:80px; height:80px; background:#ff5fa2; border-radius:50%; position:absolute; top:-40px; left:0;"></div>
+      <div style="content:''; width:80px; height:80px; background:#ff5fa2; border-radius:50%; position:absolute; top:0; left:40px;"></div>
+    </div>
+    <small>Tap anywhere to continue</small>
+  </div>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="s2">
+  <div class="ticket">
+    <h2>GOLDEN TICKET</h2>
+    <p>Valid forever</p>
+    <p><em>"Unlimited hugs, kisses and padhai"</em></p>
+    <p>No expiry date</p>
+  </div>
+  <div class="btn" onclick="next(3)">Claim Ticket →</div>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen hidden" id="s3">
+  <h2>Clear all obstacles to reach your gift!</h2>
+
+  <div id="obstacles" style="display:flex; flex-direction:column; align-items:center; margin-top:20px;">
+      <div style="background: rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; margin:10px; cursor:pointer; transition: all 0.3s ease;" class="obstacle">Distance</div>
+      <div style="background: rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; margin:10px; cursor:pointer; transition: all 0.3s ease;" class="obstacle">Fire</div>
+      <div style="background: rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; margin:10px; cursor:pointer; transition: all 0.3s ease;" class="obstacle">Stress</div>
+      <div style="background: rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; margin:10px; cursor:pointer; transition: all 0.3s ease;" class="obstacle">Distractions</div>
+      <div style="background: rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; margin:10px; cursor:pointer; transition: all 0.3s ease;" class="obstacle">Fights</div>
+  </div>
+</div>
+
+<script>
+  const obstacles = document.querySelectorAll('.obstacle');
+  let removed = 0;
+
+  obstacles.forEach(ob => {
+      ob.addEventListener('click', () => {
+          ob.style.display = 'none';
+          removed++;
+          if (removed === obstacles.length) {
+              // All obstacles removed → go to Screen 4
+              document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+              document.getElementById('s4').classList.remove('hidden');
+          }
+      });
+  });
+</script>
+
+<!-- Screen 4 -->
+<div class="screen hidden" id="s4">
+  <h2>For my EVERYTHING</h2>
+<div class="card message" style="overflow-y: scroll; max-height: 80vh; padding: 10px;">
+    <!-- CHANGE MESSAGE HERE -->
+    First of all happiest new year baby❤️ iloveyousosomuch<3,trying something new I don’t know how this will turn out but let’s try. This year was great and i just wish aage sare year bht ache rhe🧿 i wanted to thank you bcoz i got to know that no matter what I’ll always have you back. Thank you for pushing me for studies,ik irritating hojata hoga but thank you❤️. Yeh saal toh itna jldi nikl gya kuch pta hi nhi lga .<br><br>
+
+ Just a little recap😜 tujhe yaad h last year shuru hote hi hum jaspreet singh ke concert m gye the,best concert and i seriously want to try every new things with you,bs ek trip pending h😭 voh v jldi jayenge bht jldi😭. Phir valentines pr arcade v hogya😭 haye m toh thk gyi thi but mujhe bowling phirse jana h😤..haha arijit singh ka concert v toh tha..mujhe toh lg rha m cheezon ki puri list bna kti not kidding..aur kisi ne apple watch v toh li🤭 phir honey singh ka concert mujhe lg rha iss saal itne concerts lgaye but abhi v lgane rehte haur lgayenge😚..phir euphoria hogya and meine uss tym v kha tha iss baar ka fest alg tha acha tha kaafi and ukw sbse achi photos issi din ki toh aayi thi…and finally apka birthday aagya tha ..ismein meine thoda sad krdia tha but cavo and final destination best😭 room decor v🤭iloveyou❤️ agr tu bore horha hoga toh aage bdh jana koi nhi🤭 phir shimla jane ki planning jismein tickets v book hogyi thi but phir reh gya plan…then mera birthday but jo surprises tu deta h not kidding..it was so so so good..pura vih decor voh gaane 15 gifts the dress everything….just perfect m abhi recent m hi udhr ki video dekh rhi thi..thank you yaar❤️ then 3rd year anniversary…ROMEO LANE coffee set congratulations of 3rd yearr..I’m so lucky to have you❤️ and uske baad pdhai bcoz tym hi vesa aagya…but trust me our vc sessions i just love it love love love it..and yes itne impossible situations m stay v toh krlia🤭<br><br>
+
+   And at last all i want to say is STAY THE SAME AS U R ❤️ U R A GREAT PERSON. And i want each and every dream of you comes true, bcoz u deserve them teri dedication, mehnat, hardwork, consistency everything will pay off ik🧿 soon aapke naam ke aage DR.Sameer gupta lgega and I’m waiting for that day jb done ache doctor bn jaye…tujhe jo field psnd h usmein admission mil jaye and I’m there for you always and forever like a wall🧿 m toh tera peecha nhi chor rhi..i wish the best for you and mandir chle jana.. u have been best with me whether it’s anything..mein itni bdi overthinker  hu still tu mujhe sunta h mujhe smjata h..may be yeh letter chota pd jayega but I’m really blessed and grateful to have you in my life..bs sb kuch aisa hi rhe🧿 and u get everything u wish for❤️ Any day u need me I’m always here and will always love you. Iloveyousomuch❤️ thanks for everything thing and welcome to 2026💫
+  </div>
+</div>
+
+<script>
+let timer;
+
+const heart = document.getElementById("heart");
+
+heart.addEventListener("touchstart", startHold);
+heart.addEventListener("mousedown", startHold);
+
+heart.addEventListener("touchend", cancelHold);
+heart.addEventListener("mouseup", cancelHold);
+
+function startHold(){
+  timer = setTimeout(()=>next(2),800);
+}
+
+function cancelHold(){
+  clearTimeout(timer);
+}
+
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
